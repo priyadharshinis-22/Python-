@@ -1,0 +1,85 @@
+def student_details():
+    name = input("Enter Student Name: ")
+    rollno = input("Enter Roll Number: ")
+    department = input("Enter Department: ")
+    return name, rollno, department
+
+def calculate_marks():
+    print("\nEnter Five Subject Marks")
+
+    tamil = int(input("Tamil: "))
+    english = int(input("English: "))
+    maths = int(input("Maths: "))
+    science = int(input("Science: "))
+    computer = int(input("Computer: "))
+
+    total = tamil + english + maths + science + computer
+    average = total / 5
+
+    return total, average
+
+def display_result(name, rollno, department, total, average):
+    print("\n----- STUDENT REPORT -----")
+    print("Name:", name)
+    print("Roll Number:", rollno)
+    print("Department:", department)
+    print("Total:", total)
+    print("Average:", average)
+
+    if average >= 90:
+        print("Grade: A+")
+    elif average >= 80:
+        print("Grade: A")
+    elif average >= 70:
+        print("Grade: B")
+    elif average >= 50:
+        print("Grade: C")
+    else:
+        print("Grade: Fail")
+
+    print("--------------------------")
+
+
+
+
+
+
+
+import student
+
+print("STUDENT MANAGEMENT SYSTEM")
+
+name, rollno, department = student.student_details()
+
+total, average = student.calculate_marks()
+
+student.display_result(
+    name, rollno, department, total, average
+)
+
+print("Program Executed Successfully")
+
+   OUTPUT:
+
+STUDENT MANAGEMENT SYSTEM
+Enter Student Name: ARUN
+Enter Roll Number: 101
+Enter Department: Computer Science
+
+Enter Five Subject Marks
+Tamil: 90
+English: 85
+Maths: 95
+Science: 80
+Computer: 90
+
+----- STUDENT REPORT -----
+Name: ARUN
+Roll Number: 101
+Department: Computer Science
+Total: 440
+Average: 88.0
+Grade: A
+--------------------------
+Program Executed Successfully
+
